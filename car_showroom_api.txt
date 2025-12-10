@@ -1,0 +1,37 @@
+Итоговые ручки:
+
+GET /api/cars — Получить все машины.
+
+GET /api/cars/{id} — Получить машину по ID.
+
+POST /api/cars — Добавить новый автомобиль.
+Body:
+{
+  "brand": "ВАЗ",
+  "country": "Russia",
+  "year": 2003,
+  "engineVolume":1.2,
+  "price": 0,
+  "status": "brone"
+}
+
+
+PUT /api/cars/{id} — Обновить информацию о машине по ID.
+Body:
+{
+  "brand": "Honda",
+  "country": "Japan",
+  "engineVolume": 2.0,
+  "price": 27000,
+  "year": 2020,
+  "status": "available"
+}
+
+
+DELETE /api/cars/{id} — Удалить машину по ID.
+
+GET /api/cars/search — Поиск машин по параметрам.
+
+PUT /api/cars/{id}/status — Обновить статус машины.
+
+GET /api/cars/status/{status} — Получить автомобили по статусу.

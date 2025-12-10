@@ -37,6 +37,7 @@ public class CarService {
             updatedCar.setEngineVolume(car.getEngineVolume());
             updatedCar.setPrice(car.getPrice());
             updatedCar.setYear(car.getYear());
+            updatedCar.setStatus(car.getStatus());  // Обновляем статус
             return carRepository.save(updatedCar);  // Сохраняем обновленные данные
         }
         return null;  // Возвращаем null, если автомобиль не найден
@@ -69,5 +70,32 @@ public class CarService {
             return carRepository.findByCountry(country);
         }
         return carRepository.findAll();  // Если нет параметров, возвращаем все
+    }
+
+    // Обновление статуса автомобиля
+    public void updateCarStatus(Long id, String status) {
+        Optional<Car> existingCar = carRepository.findById(id);
+        if (existingCar.isPresent()) {
+            Car car = existingCar.get();
+            // Проверяем, что статус является допустимым
+            if ("available".equals(status) || "reserved".equals(status) || "sold".equals(status)) {
+                car.setStatus(status);
+                carRepository.save(car);
+            } else {
+                throw new IllegalArgumentException("Invalid status: " + status);
+            }
+        } else {
+            throw new RuntimeException("Car not found with id: " + id);
+        }
+    }
+
+    // Получение автомобилей по статусу
+    public List<Car> getCarsByStatus(String status) {
+        // Проверяем, что статус является допустимым
+        if ("available".equals(status) || "reserved".equals(status) || "sold".equals(status)) {
+            return carRepository.findByStatus(status);
+        } else {
+            throw new IllegalArgumentException("Invalid status: " + status);
+        }
     }
 }

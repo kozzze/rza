@@ -15,6 +15,7 @@ function loadCars() {
                     <td>${car.year}</td>
                     <td>${car.engineVolume}</td>
                     <td>${car.price}</td>
+                    <td>${car.status}<td>
                     <td>
                         <button onclick="deleteCar(${car.id})">Удалить</button>
                         <button onclick="fillUpdateForm(${car.id})">Обновить</button>
@@ -36,6 +37,7 @@ document.getElementById('add-car-form').addEventListener('submit', function(even
         year: document.getElementById('year').value,
         engineVolume: document.getElementById('engineVolume').value,
         price: document.getElementById('price').value,
+        status: document.getElementById('status').value
     };
 
     axios.post('http://localhost:8080/api/cars', newCar)

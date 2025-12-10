@@ -37,6 +37,8 @@ public class Car {
     @Min(value = 1900, message = "Year must be greater than or equal to 1900")  // Минимальный год
     private Integer year;
 
+    private String status;
+
     // Геттеры и сеттеры
     public Long getId() {
         return id;
@@ -84,5 +86,12 @@ public class Car {
 
     public void setYear(Integer year) {
         this.year = year;
+    }
+    public String getStatus() {
+        return status;
+    }
+
+    public void setStatus(String status) {
+        this.status = status;
     }
 }
