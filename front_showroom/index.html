@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Автосалон</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <h1>Автосалон - Управление автомобилями</h1>
+
+    <div>
+        <button onclick="loadCars()">Загрузить автомобили</button>
+        <table id="cars-table">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Марка</th>
+                    <th>Страна</th>
+                    <th>Год выпуска</th>
+                    <th>Объем двигателя</th>
+                    <th>Цена</th>
+                    <th>Действия</th>
+                </tr>
+            </thead>
+            <tbody>
+                <!-- Сюда будут добавляться машины -->
+            </tbody>
+        </table>
+    </div>
+
+    <h2>Добавить машину</h2>
+    <form id="add-car-form">
+        <label for="brand">Марка:</label>
+        <input type="text" id="brand" required>
+        <label for="country">Страна:</label>
+        <input type="text" id="country" required>
+        <label for="year">Год выпуска:</label>
+        <input type="number" id="year" required>
+        <label for="engineVolume">Объем двигателя:</label>
+        <input type="number" id="engineVolume" required>
+        <label for="price">Цена:</label>
+        <input type="number" id="price" required>
+        <button type="submit">Добавить</button>
+    </form>
+
+    <h2>Обновить машину</h2>
+    <form id="update-car-form">
+        <label for="update-id">ID машины:</label>
+        <input type="number" id="update-id" required>
+        <label for="update-brand">Марка:</label>
+        <input type="text" id="update-brand" required>
+        <label for="update-country">Страна:</label>
+        <input type="text" id="update-country" required>
+        <label for="update-year">Год выпуска:</label>
+        <input type="number" id="update-year" required>
+        <label for="update-engineVolume">Объем двигателя:</label>
+        <input type="number" id="update-engineVolume" required>
+        <label for="update-price">Цена:</label>
+        <input type="number" id="update-price" required>
+        <button type="submit">Обновить</button>
+    </form>
+
+    <h2>Удалить машину</h2>
+    <form id="delete-car-form">
+        <label for="delete-id">ID машины:</label>
+        <input type="number" id="delete-id" required>
+        <button type="submit">Удалить</button>
+    </form>
+
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
